@@ -23,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (the kg_utils contract, fleet item 82 step 5). It took them through
   `**kwargs` before and honored them; naming them lets a registry's paths be
   checked, not assumed.
+- **Requires kgmodule-utils 0.35.0**, the release with the contract checks
+  and `embedder=` on `KGModule`. The lock moves sentence-transformers from
+  6.0.1 back to 5.7.0, because kgmodule-utils caps it below 6, and filelock
+  from 4.2.7 to 4.4.2.
 
 ## [0.10.1] - 2026-11-02
 
