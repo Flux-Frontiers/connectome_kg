@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 from click.testing import CliRunner
+from kg_utils.contract import check_constructor, check_methods, check_query
 from kg_utils.stats import stats_problems
 
 from connectomekg import ConnectomeKG
@@ -169,6 +170,22 @@ def test_a_built_store_queries_without_its_source_data(tables, tmp_path):
     out = CliRunner().invoke(cli, ["--root", str(tmp_path), "query", "giant fiber escape"])
     assert out.exit_code == 0, out.output
     assert "needs data_dir" not in out.output
+
+
+def test_constructor_and_query_keep_the_kg_utils_contract(tables, tmp_path):
+    """kg-rag's generic adapter passes the paths by name (fleet item 82 step 5)."""
+    pytest.importorskip("sentence_transformers")
+    assert check_constructor(ConnectomeKG) == []
+    assert check_methods(ConnectomeKG) == []
+    home = dataset_dir(tmp_path, "synthetic")
+    store = tmp_path / "elsewhere"
+    kg = ConnectomeKG(
+        home, db_path=store / "g.sqlite", vectors_path=store / "v.sqlite", tables=tables
+    )
+    kg.build(wipe=True)
+    assert (store / "g.sqlite").exists() and (store / "v.sqlite").exists()
+    assert not (home / ".connectomekg" / "graph.sqlite").exists()
+    assert check_query(kg, "looming detector giant fiber escape", k=5) == []
 
 
 def test_build_without_the_semantic_extra_stops_before_any_work(tmp_path, monkeypatch):
