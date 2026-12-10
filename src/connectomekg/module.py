@@ -49,6 +49,10 @@ class ConnectomeKG(KGModule):
     """Knowledge graph over one connectome release.
 
     :param repo_root: Directory that owns the ``.connectomekg/`` artefacts.
+    :param db_path: The graph database; defaults to ``.connectomekg/graph.sqlite``
+        under ``repo_root``.
+    :param vectors_path: The vector store; defaults to
+        ``.connectomekg/vectors.sqlite`` under ``repo_root``.
     :param data_dir: Codex release directory (``source="codex"``).
     :param source: ``"codex"`` or ``"synthetic"``.
     :param dataset: Provenance record; defaults to FAFB v783 for codex.
@@ -71,6 +75,8 @@ class ConnectomeKG(KGModule):
     def __init__(
         self,
         repo_root: str | Path,
+        db_path: str | Path | None = None,
+        vectors_path: str | Path | None = None,
         *,
         data_dir: str | Path | None = None,
         source: str = "codex",
@@ -84,7 +90,7 @@ class ConnectomeKG(KGModule):
         progress: Callable[[str], None] | None = None,
         **kwargs: Any,
     ) -> None:
-        super().__init__(repo_root, **kwargs)
+        super().__init__(repo_root, db_path=db_path, vectors_path=vectors_path, **kwargs)
         self.data_dir = Path(data_dir) if data_dir else None
         self.source = source
         self.dataset = dataset
