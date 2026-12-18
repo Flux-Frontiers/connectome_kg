@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The `connkg` Claude Code skill moved to `plugin/skills/connkg/`.
+  `.claude/skills/connkg` is now a symlink to it.
+
 ## [0.11.0] - 2026-12-10
 
 ### Added
