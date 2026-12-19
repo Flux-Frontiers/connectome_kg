@@ -39,8 +39,10 @@
 ConnectomeKG needs Python 3.12 or 3.13.
 
 ```bash
-pip install connectome-kg
+uv tool install connectome-kg     # the connkg command, from any directory
 ```
+
+`connkg` is a tool, installed once and run against any dataset root; the Claude Code plugin runs that copy. To import ConnectomeKG as a library instead, use `pip install connectome-kg`.
 
 Add an extra for the parts you want:
 
@@ -50,7 +52,7 @@ Add an extra for the parts you want:
 | `viz` | The 2-D partner charts of `connkg viz` |
 | `viz3d` | The 3-D views: `connkg quilt`, `connkg viz3d`, and `--render` on `path` and `cone` |
 
-For example, `pip install "connectome-kg[semantic,viz3d]"`. To work on the code, clone the repository and run `poetry install --with dev --extras semantic`, then prefix each command with `poetry run`.
+For example, `uv tool install "connectome-kg[semantic,viz3d]"`. To work on the code, clone the repository and run `poetry install --with dev --extras semantic`, then prefix each command with `poetry run`.
 
 ---
 
@@ -285,6 +287,15 @@ with ConnectomeKG("/tmp/kg/connectomes/synthetic1k") as kg:
   }
 }
 ```
+
+In Claude Code, install the `connkg` plugin instead of editing `.mcp.json`. It brings the server and the ConnectomeKG skill, and runs the globally installed `connkg` (`uv tool install connectome-kg`):
+
+```text
+/plugin marketplace add Flux-Frontiers/KGRAG
+/plugin install connkg@flux-frontiers
+```
+
+Turn on auto-update for the `flux-frontiers` marketplace in `/plugin` to get each release. The plugin serves the folder Claude Code is open in: a dataset directory, or a root that holds one built dataset. For a root that holds several, set `CONNKG_DATASET`. Details: [Claude Code plugin](https://github.com/Flux-Frontiers/connectome_kg/blob/main/docs/cli.md#claude-code-plugin).
 
 The [command reference](https://github.com/Flux-Frontiers/connectome_kg/blob/main/docs/cli.md#connkg-mcp) lists every tool and its argument limits.
 
