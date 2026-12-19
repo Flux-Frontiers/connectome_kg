@@ -276,6 +276,8 @@ prefer them to shelling out to the CLI:
 | `query`, `pack` | concept search, only with a vector index |
 | `snapshot_list`, `snapshot_show`, `snapshot_diff` | metric history |
 
+See [references/tools.md](references/tools.md) for every MCP tool and its parameters, generated from the server.
+
 Arguments outside their bounds come back as tool errors naming the range
 (`k` 1-100, `hop`/`hops` 0-5, `limit`/`max_nodes` 1-500, `min_syn` 1-10000,
 text at most 500 characters, a `label:` regex at most 100 and compilable);

@@ -473,6 +473,7 @@ connkg mcp --manifest
 | `--transport [stdio\|streamable-http]` | Default `stdio`, which is what an `.mcp.json` entry wants |
 | `--host`, `--port` | Bind address for `streamable-http`. Default `127.0.0.1:8765` |
 | `--manifest` | Print the tools as JSON and exit, without opening a graph |
+| `--write-plugin DIR` | Write the Claude Code plugin's generated files to `DIR` and exit, without opening a graph |
 
 ```json
 {
@@ -522,3 +523,44 @@ the server reject the same bad input with the same message:
 
 The first `strongest_path`, `cone` or `influence` call on FAFB v783 loads all
 3.7 million synapse edges; later calls reuse them.
+
+### Claude Code plugin
+
+In Claude Code, the `connkg` plugin replaces the `.mcp.json` entry above. It
+starts the server for the open project and adds the `connkg` skill.
+
+1. Install the tool globally. The plugin runs it and never installs Python:
+
+    ```bash
+    uv tool install connectome-kg
+    ```
+
+    The `query` and `pack` tools need the `semantic` extra and a graph built
+    with the vector index: `uv tool install "connectome-kg[semantic]"`.
+
+2. Add the fleet marketplace and install the plugin:
+
+    ```text
+    /plugin marketplace add Flux-Frontiers/KGRAG
+    /plugin install connkg@flux-frontiers
+    ```
+
+3. In `/plugin`, turn on auto-update for the `flux-frontiers` marketplace.
+
+Under the plugin, tools are named `mcp__plugin_connkg_connkg__<tool>`, for
+example `mcp__plugin_connkg_connkg__strongest_path`, and the skill is
+`connkg:connkg`. Every tool and its parameters are listed in
+`plugin/skills/connkg/references/tools.md`, which is generated from the
+server. Remove any `connkg` entry from the project's `.mcp.json`, or Claude
+Code starts the server twice.
+
+The plugin's `bin/connkg-mcp` wrapper runs `connkg mcp --repo` on the project
+folder, with no `--dataset`. It is not the `connkg-mcp` console script. The
+server starts when the project folder is a dataset directory, or a root that
+holds one built dataset under `connectomes/`, and refuses any other folder.
+For a root that holds several, set `CONNKG_DATASET`, for example to
+`fafb783`, in the environment Claude Code starts from.
+
+To regenerate the plugin's files after changing a tool, run
+`connkg mcp --write-plugin plugin` from the repo root;
+`tests/test_plugin.py` fails until you do.
