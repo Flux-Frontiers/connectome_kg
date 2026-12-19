@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from typing import Any
 
@@ -70,7 +70,7 @@ def source_options[F: Callable[..., Any]](fn: F) -> F:
 
 
 @contextmanager
-def usage_errors() -> Iterator[None]:
+def usage_errors() -> Generator[None]:
     """Report ``ConnectomeKG``'s boundary validation as a usage error, not a traceback.
 
     Validation lives in the module's methods so the CLI and the MCP server share

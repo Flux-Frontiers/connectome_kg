@@ -37,7 +37,7 @@ License: Elastic 2.0
 from __future__ import annotations
 
 import shlex
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Generator, Sequence
 from contextlib import contextmanager
 from functools import partial
 from pathlib import Path
@@ -811,7 +811,7 @@ class BrainSceneWindow(QMainWindow):
         self._inspector.setVisible(self._view != "flow" and self._inspect_button.isChecked())
 
     @contextmanager
-    def _busy(self, message: str) -> Iterator[None]:
+    def _busy(self, message: str) -> Generator[None]:
         """Show *message* under a wait cursor while a slow step runs.
 
         Composing a scene reads skeletons and glyphs 139k somas, and a cast

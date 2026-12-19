@@ -700,7 +700,7 @@ def _draw_neuropil_meshes(
             name="neuropils" if view != "flow" else f"neuropils:{color}",
         )
     # Translucent surfaces composite in the right order only with depth peeling.
-    plotter.enable_depth_peeling()  # ty: ignore[missing-argument]
+    plotter.enable_depth_peeling()
 
 
 def _draw_flow(
@@ -993,7 +993,7 @@ def add_floor(plotter: pv.Plotter, background: str = BACKGROUND) -> None:
     key.cone_angle = _KEY_LIGHT_CONE
     plotter.add_light(key)
     _shade_skeleton_lines(plotter)
-    plotter.enable_shadows()  # ty: ignore[missing-argument]
+    plotter.enable_shadows()
     # PyVista exposes no setter for the shadow map size.
     shadow_pass = plotter.renderer._render_passes._shadow_map_pass
     if shadow_pass is not None:
@@ -1070,7 +1070,7 @@ def build_brain_scene(
 
     _reset_floor_passes(plotter)
     plotter.clear_actors()
-    plotter.set_background(background)  # ty: ignore[invalid-argument-type]
+    plotter.set_background(background)
     frame = world_frame(kg.store)
     world_points: list[np.ndarray] = []
 

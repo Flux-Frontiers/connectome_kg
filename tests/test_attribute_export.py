@@ -136,8 +136,8 @@ def test_a_threshold_of_one_keeps_every_pair(export_dir):
 def test_blank_connection_transmitters_come_from_the_presynaptic_neuron(export_dir):
     con = read_codex(export_dir, BANC_888).connections.set_index(["pre", "post"])
     assert set(con.loc[(1, 2), "nt_type"]) == {"ACH"}
-    assert con.loc[(4, 6), "nt_type"].iloc[0] == "HIST"
-    assert con.loc[(6, 1), "nt_type"].iloc[0] == ""  # neuron 6 has no prediction
+    assert con.loc[[(4, 6)], "nt_type"].iloc[0] == "HIST"
+    assert con.loc[[(6, 1)], "nt_type"].iloc[0] == ""  # neuron 6 has no prediction
 
 
 def test_histamine_is_inhibitory_and_tyramine_unresolved(export_dir):
