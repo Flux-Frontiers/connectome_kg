@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-19
+
 ### Added
 
 - `connkg` Claude Code plugin in `plugin/`: `.claude-plugin/plugin.json`,
@@ -27,6 +29,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The README install section installs `connkg` as a global tool with
   `uv tool install connectome-kg`, the copy the Claude Code plugin runs.
   `pip install connectome-kg` stays as the path for library use.
+- **Lock refresh.** Among the moves: pandas 3.1.2, pyarrow 26.0.1,
+  huggingface-hub 2.8.0, transformers 5.27.1, torch 2.16.0,
+  cryptography 51.0.1 and ty 1.5.0.
+- **ty 1.5.0 fixes.** The `unresolved-import` rule is now
+  `import-not-found` in `pyproject.toml`. `PickTargets` builds a
+  `scipy.spatial.KDTree`, which ty can see, rather than the compiled
+  `cKDTree` it subclasses, with the same `query`. The two `@contextmanager`
+  functions return `Generator[None]`, and three `ty: ignore` comments in
+  `scene.py` that ty no longer needs are gone.
+- A test indexes its connection table with a list of keys, because pandas
+  3.1 returns a scalar, not a Series, for a key that matches one row.
 
 ## [0.11.0] - 2026-12-10
 

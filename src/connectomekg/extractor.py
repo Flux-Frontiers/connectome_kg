@@ -643,7 +643,7 @@ class ConnectomeExtractor(KGExtractor):
         sign_d = dict(zip(neurons["root_id"], neurons["sign"], strict=True))
         n_pairs = len(pairs)
         self._say(f"synaptic pairs ({n_pairs:,})")
-        for i, ((pre, post), row) in enumerate(pairs.iterrows(), 1):
+        for i, ((pre, post), row) in enumerate(pairs.iterrows(), 1):  # ty: ignore[not-iterable]
             if i % _PROGRESS_EVERY == 0:
                 self._say(f"  {i:,} / {n_pairs:,} pairs")
             s = int(row["syn_count"])

@@ -27,7 +27,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 if TYPE_CHECKING:
-    from scipy.spatial import cKDTree
+    from scipy.spatial import KDTree
 
     from connectomekg.module import ConnectomeKG
 
@@ -51,7 +51,7 @@ class PickTargets:
     points: np.ndarray
     owner: np.ndarray
     neuron_ids: list[str]
-    _tree: cKDTree | None = field(default=None, repr=False, compare=False)
+    _tree: KDTree | None = field(default=None, repr=False, compare=False)
 
     def __len__(self) -> int:
         return len(self.points)
@@ -77,9 +77,9 @@ class PickTargets:
         if not len(self.points):
             return None
         if self._tree is None:
-            from scipy.spatial import cKDTree  # noqa: PLC0415 - built on first pick only
+            from scipy.spatial import KDTree  # noqa: PLC0415 - built on first pick only
 
-            self._tree = cKDTree(self.points)
+            self._tree = KDTree(self.points)
         distance, index = self._tree.query(np.asarray(point, dtype=np.float64).reshape(3))
         if within is not None and distance > within:
             return None
