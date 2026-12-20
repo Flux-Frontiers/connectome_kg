@@ -5333,4 +5333,4 @@ viz3d = ["kgmodule-utils", "pyvistaqt", "quiltwright"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.14"
-content-hash = "8c6f990e4e15d1ab10c2141197a04803164dbc1e46ad620ad0b9e75345891474"
+content-hash = "8d851ed96d4da3df6d0418ea9c66835658213a05e8bc125425304ae3bdc5b8c9"

@@ -278,6 +278,14 @@ prefer them to shelling out to the CLI:
 
 See [references/tools.md](references/tools.md) for every MCP tool and its parameters, generated from the server.
 
+Under the Claude Code plugin the server starts in every project. A tool error
+of `no graph at ...` or `name one with --dataset` means the open project is
+not a built dataset, not that the server is broken. To answer from one
+dataset in every project, set `CONNKG_REPO` (the root holding `connectomes/`)
+and `CONNKG_DATASET` (for example `fafb783`) in the `env` block of
+`~/.claude/settings.json` and restart Claude Code; a project's own built
+dataset still answers first.
+
 Arguments outside their bounds come back as tool errors naming the range
 (`k` 1-100, `hop`/`hops` 0-5, `limit`/`max_nodes` 1-500, `min_syn` 1-10000,
 text at most 500 characters, a `label:` regex at most 100 and compilable);

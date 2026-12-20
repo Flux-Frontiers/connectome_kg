@@ -295,7 +295,7 @@ In Claude Code, install the `connkg` plugin instead of editing `.mcp.json`. It b
 /plugin install connkg@flux-frontiers
 ```
 
-Turn on auto-update for the `flux-frontiers` marketplace in `/plugin` to get each release. The plugin serves the folder Claude Code is open in: a dataset directory, or a root that holds one built dataset. For a root that holds several, set `CONNKG_DATASET`. Details: [Claude Code plugin](https://github.com/Flux-Frontiers/connectome_kg/blob/main/docs/cli.md#claude-code-plugin).
+Turn on auto-update for the `flux-frontiers` marketplace in `/plugin` to get each release. The plugin serves the folder Claude Code is open in: a dataset directory, or a root that holds one built dataset. For a root that holds several, set `CONNKG_DATASET`. To query one dataset from every project, set `CONNKG_REPO` to its root and `CONNKG_DATASET` to its id in the `env` block of `~/.claude/settings.json`; a project's own dataset still answers first. Details: [Claude Code plugin](https://github.com/Flux-Frontiers/connectome_kg/blob/main/docs/cli.md#claude-code-plugin).
 
 The [command reference](https://github.com/Flux-Frontiers/connectome_kg/blob/main/docs/cli.md#connkg-mcp) lists every tool and its argument limits.
 
