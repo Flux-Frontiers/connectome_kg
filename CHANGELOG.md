@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The server starts in any folder.** `connkg mcp` needs kgmodule-utils
+  0.39.0 or later, which opens the graph on the first tool call. In a folder
+  that is not a built dataset each tool call returns the error, where the
+  session used to fail at startup. Nothing is written.
+- **A default dataset for every project.** Set `CONNKG_REPO` to the root
+  that holds `connectomes/` and `CONNKG_DATASET` to the dataset id, and the
+  server answers from it in any project that has no dataset of its own. A
+  project's own dataset answers first.
+- The README, the command reference and the skill describe both.
+
+### Fixed
+
+- The test suite no longer reads `CONNKG_DATASET` or `CONNKG_REPO` from the
+  developer's environment.
+
 ## [0.12.0] - 2026-12-19
 
 ### Added

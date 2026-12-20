@@ -489,8 +489,9 @@ connkg mcp --manifest
 Put the entry in a project's `.mcp.json`, which holds absolute paths and is
 gitignored. If `connkg-mcp` is not on the client's `PATH`, give the full path,
 for example `/path/to/connectome_kg/.venv/bin/connkg-mcp`. To serve two
-datasets, add two entries. Each session opens the graph when it starts and
-closes it when it ends; a dataset with no graph is refused, not served empty.
+datasets, add two entries. Each session opens the graph on its first tool
+call and closes it when it ends. The server starts in any folder; with no
+graph, each tool call returns the error, and nothing is served empty.
 
 | tool | answers |
 |---|---|
@@ -556,10 +557,29 @@ Code starts the server twice.
 
 The plugin's `bin/connkg-mcp` wrapper runs `connkg mcp --repo` on the project
 folder, with no `--dataset`. It is not the `connkg-mcp` console script. The
-server starts when the project folder is a dataset directory, or a root that
-holds one built dataset under `connectomes/`, and refuses any other folder.
-For a root that holds several, set `CONNKG_DATASET`, for example to
-`fafb783`, in the environment Claude Code starts from.
+server starts in any folder. Its tools answer when the project folder is a
+dataset directory, or a root that holds one built dataset under
+`connectomes/`; in any other folder each tool call returns the error and
+nothing is written. For a root that holds several, set `CONNKG_DATASET`, for
+example to `fafb783`.
+
+#### A default dataset for every project
+
+To query one built dataset from every project, name its root as the default
+store. Set both variables in the `env` block of `~/.claude/settings.json`,
+then restart Claude Code:
+
+```json
+{"env": {"CONNKG_REPO": "/path/to/connectome_kg", "CONNKG_DATASET": "fafb783"}}
+```
+
+- **`CONNKG_REPO`** is the root that holds `connectomes/`. **`CONNKG_DATASET`**
+  picks the dataset under it, and is needed when the root holds several.
+- **The project comes first.** A project's own built dataset answers. The
+  default answers in every project that has none, and the server says so on
+  stderr.
+- **If neither opens,** the tool error names both.
+- **An explicit `--db` or `--vectors`** turns the default off.
 
 To regenerate the plugin's files after changing a tool, run
 `connkg mcp --write-plugin plugin` from the repo root;
