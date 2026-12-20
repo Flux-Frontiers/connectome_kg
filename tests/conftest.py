@@ -11,6 +11,17 @@ from connectomekg.datasets import dataset_dir
 from connectomekg.readers.synthetic import synthetic_tables
 
 
+@pytest.fixture(autouse=True)
+def _no_default_store(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Hide the machine's default store and dataset from every test.
+
+    A developer who sets ``CONNKG_DATASET`` and ``CONNKG_REPO`` for the
+    plugin would otherwise have tests answer from that dataset.
+    """
+    monkeypatch.delenv("CONNKG_DATASET", raising=False)
+    monkeypatch.delenv("CONNKG_REPO", raising=False)
+
+
 @pytest.fixture(scope="session")
 def tables():
     return synthetic_tables(600, seed=7)

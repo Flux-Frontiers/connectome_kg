@@ -259,30 +259,31 @@ async def test_a_named_dataset_under_a_root_is_served(two_dataset_root):
         assert (await _call(s, "stats"))["dataset_id"] == "synthetic"
 
 
-def test_an_unnamed_dataset_among_several_is_refused(two_dataset_root):
-    async def run() -> None:
-        async with _session(two_dataset_root):
-            pass
+def test_an_unnamed_dataset_among_several_starts_and_each_call_reports_it(two_dataset_root):
+    """The server starts; a call says to name the dataset."""
 
-    with pytest.raises(BaseException) as info:
-        anyio.run(run)
-    assert "name one with --dataset" in repr(info.value) or any(
-        "name one with --dataset" in str(e) for e in getattr(info.value, "exceptions", ())
-    )
+    async def run() -> CallToolResult:
+        async with _session(two_dataset_root) as session:
+            assert (await session.list_tools()).tools
+            return await session.call_tool("stats", {})
+
+    result = anyio.run(run)
+    assert result.isError
+    assert "name one with --dataset" in _text(result)
 
 
-def test_a_dataset_with_no_graph_is_refused_not_served_empty(tmp_path):
+def test_a_dataset_with_no_graph_starts_and_each_call_reports_it(tmp_path):
+    """The server starts in any folder; a missing graph is the call's error."""
     (tmp_path / ".connectomekg").mkdir()
 
-    async def run() -> None:
-        async with _session(tmp_path):
-            pass
+    async def run() -> CallToolResult:
+        async with _session(tmp_path) as session:
+            assert (await session.list_tools()).tools
+            return await session.call_tool("stats", {})
 
-    with pytest.raises(BaseException) as info:
-        anyio.run(run)
-    assert "no graph at" in repr(info.value) or any(
-        "no graph at" in str(e) for e in getattr(info.value, "exceptions", ())
-    )
+    result = anyio.run(run)
+    assert result.isError
+    assert "no graph at" in _text(result)
     assert not (tmp_path / ".connectomekg" / "graph.sqlite").exists()
 
 
