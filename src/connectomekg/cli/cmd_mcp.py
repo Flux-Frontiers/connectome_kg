@@ -37,6 +37,10 @@ def _build_server(repo: Path, db: Path | None, vectors: Path | None, model: str 
     return build_server(repo, db, vectors, model, dataset=obj.get("dataset"))
 
 
+#: Variables the server reads beyond the SDK's own. Codex passes a server only
+#: the ones its plugin names.
+MCP_ENV_VARS = ("CONNKG_DATASET",)
+
 # package= is explicit: an editable install maps no import name to its
 # distribution, so kg_utils cannot find it for --write-plugin.
-mcp_command = add_mcp_command(cli, _build_server, package="connectome-kg")
+mcp_command = add_mcp_command(cli, _build_server, package="connectome-kg", env_vars=MCP_ENV_VARS)
