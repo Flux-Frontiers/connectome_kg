@@ -584,3 +584,17 @@ then restart Claude Code:
 To regenerate the plugin's files after changing a tool, run
 `connkg mcp --write-plugin plugin` from the repo root;
 `tests/test_plugin.py` fails until you do.
+
+### Codex plugin
+
+The same plugin installs in Codex. Install the tool globally as above, then:
+
+```bash
+codex plugin marketplace add Flux-Frontiers/KGRAG
+codex plugin add connkg@flux-frontiers
+```
+
+Remove any `[mcp_servers.connkg]` entry from `.codex/config.toml`: it takes
+precedence over the plugin's server. The plugin forwards `CONNKG_REPO`,
+`CONNKG_DATASET`, `KG_EMBED_DEVICE` and `KGRAG_MODEL_DIR` from your
+environment.
