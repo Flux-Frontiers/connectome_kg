@@ -50,8 +50,8 @@ def save(ctx: click.Context, version: str, subject: str | None, force: bool) -> 
     """Capture the built graph's metrics as a snapshot.
 
     The snapshot is keyed on VERSION. **Pass it explicitly at release time**,
-    with --force so an unchanged graph does not replace the previous release's
-    entry. Omitting VERSION keys on a UTC timestamp, which is right between
+    with --force so the release gets its own entry even when the graph has not
+    changed. Omitting VERSION keys on a UTC timestamp, which is right between
     releases: the graph changes when a release is rebuilt, not when the repo is
     tagged. The git tree hash is recorded as provenance and is never the key.
     \f
@@ -75,6 +75,9 @@ def save(ctx: click.Context, version: str, subject: str | None, force: bool) -> 
         path = mgr.save_snapshot(snap, force=force)
     except ValueError as exc:
         raise click.ClickException(str(exc)) from exc
+    if path is None:
+        click.echo("unchanged since the last snapshot; nothing saved")
+        return
     m = snap.metrics
     click.echo(f"saved {path}")
     click.echo(f"  key      {snap.key}")
