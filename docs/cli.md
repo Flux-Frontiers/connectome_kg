@@ -203,8 +203,8 @@ Point-in-time metric snapshots of the built graph, kept under the dataset's
 `save` takes two options: `--subject TEXT`, what was measured (default
 `corpus:<dataset id>`, so `corpus:fafb783`), and `--force`, which writes an
 entry even when the metrics are unchanged. At release time pass the version
-explicitly with `--force`, so an unchanged graph does not replace the previous
-release's entry; the git tree hash is recorded as provenance but is never the
+explicitly with `--force`, so the release gets its own entry even when the
+graph has not changed; the git tree hash is recorded as provenance but is never the
 key.
 
 ```text

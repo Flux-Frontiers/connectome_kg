@@ -89,6 +89,15 @@ def test_snapshot_save_list_show_diff(built):
     assert "total_nodes" in diff and "n_synapses" in diff
 
 
+def test_an_unchanged_snapshot_is_reported_not_printed_as_none(built, monkeypatch):
+    """kgmodule-utils returns ``None`` when nothing changed and nothing was saved."""
+    monkeypatch.setattr("kg_utils.snapshots.SnapshotManager.save_snapshot", lambda *_a, **_k: None)
+    root = str(built)
+    out = _run("--root", root, "snapshot", "save").output
+    assert "nothing saved" in out
+    assert "None" not in out and "key " not in out
+
+
 def test_snapshot_save_needs_a_built_graph(tmp_path):
     res = _run("--root", str(tmp_path), "snapshot", "save", ok=False)
     assert res.exit_code != 0 and "run `connkg build` first" in res.output

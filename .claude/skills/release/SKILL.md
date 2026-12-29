@@ -86,8 +86,9 @@ ls connectomes/fafb783/.connectomekg/snapshots/<version>.json
   after the bump records the previous version inside a file keyed to the new
   one.
 - **Use `--force`.** When the graph has not changed since the last release, the
-  metrics match and `save_snapshot` takes its dedup path, which renames the
-  previous release's entry and deletes its file rather than appending.
+  metrics match, and without `--force` the release gets no entry of its own:
+  kgmodule-utils 0.41 and later save nothing, and 0.40 and earlier rename the
+  previous release's entry and delete its file.
 - **Pass the version.** Without it the snapshot is keyed on a UTC timestamp,
   which is right between releases and wrong for one. The git tree hash is
   recorded as provenance and is never the key.
