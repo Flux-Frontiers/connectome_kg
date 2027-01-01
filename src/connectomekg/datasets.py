@@ -23,6 +23,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from kg_utils.store import graph_is_built
+
 #: Directory under ``--root`` that holds one subdirectory per dataset.
 DATASETS_DIR = "connectomes"
 #: Store directory inside each dataset directory.
@@ -85,7 +87,7 @@ def scan_datasets(root: str | Path) -> list[str]:
         for d in base.iterdir()
         if d.is_dir()
         and _DATASET_ID.fullmatch(d.name)
-        and (d / STORE_DIR / "graph.sqlite").is_file()
+        and graph_is_built(d / STORE_DIR / "graph.sqlite")
     )
 
 

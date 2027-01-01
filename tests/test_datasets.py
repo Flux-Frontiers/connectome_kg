@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 from click.testing import CliRunner
+from kg_utils.store import GraphStore
 
 from connectomekg import mcp_server
 from connectomekg.cli import cli
@@ -99,3 +100,21 @@ def test_mcp_server_serves_the_named_dataset(two):
     assert mcp_server.dataset_home(home) == home
     with pytest.raises(ValueError, match="name one with --dataset"):
         mcp_server.dataset_home(two)
+
+
+@pytest.mark.parametrize("dataset", [[], ["--dataset", "small"]], ids=["scanned", "named"])
+@pytest.mark.parametrize("empty", [False, True], ids=["missing", "empty"])
+@pytest.mark.parametrize(
+    "args", [["stats"], ["analyze"], ["query", "x"], ["snapshot", "save", "v1"]], ids=" ".join
+)
+def test_a_graph_without_nodes_is_not_built(tmp_path, args, empty, dataset):
+    """An interrupted build leaves a graph file that holds nothing."""
+    if empty:
+        with GraphStore(graph_path(tmp_path, "small")) as store:
+            store.write([], [], wipe=True)
+    before = sorted(tmp_path.rglob("*"))
+
+    res = _run("--root", str(tmp_path), *dataset, *args, ok=False)
+    assert res.exit_code == 2, res.output
+    assert "run `connkg build` first" in res.output
+    assert sorted(tmp_path.rglob("*")) == before
