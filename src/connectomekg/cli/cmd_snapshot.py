@@ -61,8 +61,6 @@ def save(ctx: click.Context, version: str, subject: str | None, force: bool) -> 
     :param force: Always create a new manifest entry.
     """
     mgr = _manager(ctx)
-    if mgr.db_path is None or not mgr.db_path.exists():
-        raise click.ClickException(f"no graph at {mgr.db_path}; run `connkg build` first")
     with open_kg(ctx.obj["root"], dataset=ctx.obj["dataset"]) as kg:
         stats = kg.stats()
     snap = mgr.capture(

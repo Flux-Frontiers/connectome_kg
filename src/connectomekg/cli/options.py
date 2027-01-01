@@ -7,8 +7,9 @@ from contextlib import contextmanager
 from typing import Any
 
 import click
+from kg_utils.store import graph_is_built
 
-from connectomekg.datasets import dataset_dir, resolve_dataset
+from connectomekg.datasets import dataset_dir, graph_path, resolve_dataset
 from connectomekg.module import ConnectomeKG
 from connectomekg.readers.synthetic import SYNTHETIC
 from connectomekg.schema import BANC_888, FAFB_783, MCNS_1, DatasetInfo
@@ -116,10 +117,14 @@ def open_kg(
     :param embed_neurons: Also embed neuron nodes.
     :param progress: Called with a message at each extraction stage.
     :return: A new ``ConnectomeKG``.
-    :raises click.UsageError: When the dataset id is invalid or cannot be chosen.
+    :raises click.UsageError: When the dataset id is invalid or cannot be chosen, or
+        its graph was never built or holds no nodes.
     """
     with usage_errors():
         dataset_id = resolve_dataset(root, dataset, build_source=source if building else None)
+    graph = graph_path(root, dataset_id)
+    if not building and not graph_is_built(graph):
+        raise click.UsageError(f"no graph at {graph}; run `connkg build` first")
     return ConnectomeKG(
         dataset_dir(root, dataset_id),
         data_dir=data_dir,

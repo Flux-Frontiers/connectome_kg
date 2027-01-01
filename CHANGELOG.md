@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Requires `kgmodule-utils>=0.41.0`, for `graph_is_built()`.
+
+### Fixed
+
+- **A graph with no nodes is refused like a missing one.** An interrupted build
+  leaves one behind, and it counted as a built dataset. Every command that
+  reads the graph now says to run `connkg build`, and `connkg datasets` leaves
+  it out. With `--dataset`, a dataset that was never built gives the same
+  message, and no empty graph is created for it.
+
 ## [0.14.0] - 2026-12-29
 
 ### Added
